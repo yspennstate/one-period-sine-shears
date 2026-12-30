@@ -1,0 +1,177 @@
+{
+ "source": "82d3dfea4697d5cb4a8c0581cb0f1382f2ed72607905ae760f7a2491cbc0ec17",
+ "items": {
+  "70:target-row-1@par:model": {
+   "row": 1,
+   "reason": "The point xi enters in the two maps through its components just after this anchor"
+  },
+  "70:target-row-5@par:moment": {
+   "row": 5,
+   "reason": "The second copy, the vector after n periods and its log stretching enter in the corollary and its proof"
+  },
+  "70:target-row-10@par:circle": {
+   "row": 10,
+   "reason": "The symbols of the lemma and of its proof enter just after this anchor"
+  },
+  "70:target-row-12@par:vector": {
+   "row": 12,
+   "reason": "The gain, the defect and the substitution variables enter in the two lemmas of this section"
+  },
+  "70:target-row-13@par:kappa": {
+   "row": 13,
+   "reason": "kappa is defined at this anchor and c enters in the computation of the upper bound that follows"
+  },
+  "70:target-row-14@par:small": {
+   "row": 14,
+   "reason": "The symbols of the small amplitude expansion enter in the proof that starts here"
+  },
+  "70:target-row-15@par:small": {
+   "row": 15,
+   "reason": "The symbols of the small amplitude expansion enter in the proof that starts here"
+  },
+  "70:O": {
+   "row": 0,
+   "reason": "The order symbol, used with its usual meaning as A tends to zero or to infinity"
+  },
+  "70:A^4": {
+   "row": 0,
+   "reason": "A power of the listed amplitude"
+  },
+  "70:A^6": {
+   "row": 0,
+   "reason": "A power of the listed amplitude"
+  },
+  "70:A^8": {
+   "row": 0,
+   "reason": "A power of the listed amplitude"
+  },
+  "70:\\mathbbR": {
+   "row": 0,
+   "reason": "The real line, inside the definition of the listed torus"
+  },
+  "70:\\mathbbZ": {
+   "row": 0,
+   "reason": "The integers, inside the definition of the listed torus"
+  },
+  "70:A^2": {
+   "row": 0,
+   "reason": "Square of the listed amplitude"
+  },
+  "70:H^2": {
+   "row": 0,
+   "reason": "Square of the listed H"
+  },
+  "70:m^3": {
+   "row": 0,
+   "reason": "A power of the listed m"
+  },
+  "70:n": {
+   "row": 0,
+   "reason": "Number of periods in a product, the index of the listed M_n"
+  },
+  "70:e": {
+   "row": 0,
+   "reason": "Base of the natural logarithm"
+  },
+  "70:L^2": {
+   "row": 0,
+   "reason": "Square of the listed bound L"
+  },
+  "70:p^2": {
+   "row": 0,
+   "reason": "Square of the listed first component p"
+  },
+  "70:y^2": {
+   "row": 0,
+   "reason": "Square of a listed component of v"
+  },
+  "70:\\mathbbC": {
+   "row": 0,
+   "reason": "The complex numbers, used with their usual meaning"
+  },
+  "70:d^2": {
+   "row": 0,
+   "reason": "Square of the listed coefficient d"
+  },
+  "70:r^2": {
+   "row": 0,
+   "reason": "Square of the listed r"
+  },
+  "70:e^{iU}": {
+   "row": 0,
+   "reason": "Exponential of the listed uniform angle, the listed omega"
+  },
+  "70:m^2": {
+   "row": 0,
+   "reason": "Square of the listed m"
+  },
+  "70:q^2": {
+   "row": 0,
+   "reason": "Square of the listed q"
+  },
+  "70:x^2": {
+   "row": 0,
+   "reason": "Square of a listed component of v"
+  },
+  "70:\\sigma^2": {
+   "row": 0,
+   "reason": "A power of the listed substitution variable sigma"
+  },
+  "70:\\sigma^4": {
+   "row": 0,
+   "reason": "A power of the listed substitution variable sigma"
+  },
+  "70:\\tau^2": {
+   "row": 0,
+   "reason": "A power of the listed substitution variable tau"
+  },
+  "70:\\tau^3": {
+   "row": 0,
+   "reason": "A power of the listed substitution variable tau"
+  },
+  "70:c^2": {
+   "row": 0,
+   "reason": "Square of the listed number c"
+  },
+  "70:p'": {
+   "row": 0,
+   "reason": "The listed component p with the sign of the first shear reversed, defined where it is used"
+  },
+  "70:b^2": {
+   "row": 0,
+   "reason": "Square of the listed shear entry b"
+  },
+  "70:h^2": {
+   "row": 0,
+   "reason": "A power of the listed h"
+  },
+  "70:Y^2": {
+   "row": 0,
+   "reason": "Square of a listed cosine"
+  },
+  "70:X^2": {
+   "row": 0,
+   "reason": "Square of a listed cosine"
+  },
+  "70:\\Delta^2": {
+   "row": 0,
+   "reason": "Square of the listed remainder Delta"
+  },
+  "70:k": {
+   "row": 0,
+   "reason": "Summation index of one series"
+  },
+  "70:h^4": {
+   "row": 0,
+   "reason": "A power of the listed h"
+  },
+  "70:t^2": {
+   "row": 0,
+   "reason": "Square of the listed t"
+  },
+  "70:h^3": {
+   "row": 0,
+   "reason": "A power of the listed h"
+  }
+ }
+}

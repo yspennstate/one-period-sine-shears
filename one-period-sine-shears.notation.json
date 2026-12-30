@@ -1,0 +1,274 @@
+{
+  "labels": {
+    "par:circle": [
+      "2",
+      "4",
+      "section*.9"
+    ],
+    "par:curve": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "par:curvec": [
+      "1.3",
+      "2",
+      "section*.5"
+    ],
+    "par:curvep": [
+      "6",
+      "7",
+      "section*.14"
+    ],
+    "par:curveq": [
+      "6",
+      "7",
+      "section*.15"
+    ],
+    "par:dummy": [
+      "6",
+      "7",
+      "section*.13"
+    ],
+    "par:kappa": [
+      "4",
+      "5",
+      "section*.11"
+    ],
+    "par:matrix": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "par:model": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "par:moment": [
+      "1.2",
+      "2",
+      "section*.3"
+    ],
+    "par:small": [
+      "5",
+      "6",
+      "section*.12"
+    ],
+    "par:vector": [
+      "3",
+      "4",
+      "section*.10"
+    ],
+    "s:average": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "s:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "s:large": [
+      "4",
+      "5",
+      "section.4"
+    ],
+    "s:lower": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "s:product": [
+      "6",
+      "7",
+      "section.6"
+    ],
+    "s:small": [
+      "5",
+      "6",
+      "section.5"
+    ]
+  },
+  "pdf": "e9a3e0f168daacf8e196f7383921d152512b0ec93a10cf52d2999357d8e44b35",
+  "review": {
+    "items": {
+      "70:A^2": {
+        "reason": "Square of the listed amplitude",
+        "row": 0
+      },
+      "70:A^4": {
+        "reason": "A power of the listed amplitude",
+        "row": 0
+      },
+      "70:A^6": {
+        "reason": "A power of the listed amplitude",
+        "row": 0
+      },
+      "70:A^8": {
+        "reason": "A power of the listed amplitude",
+        "row": 0
+      },
+      "70:H^2": {
+        "reason": "Square of the listed H",
+        "row": 0
+      },
+      "70:L^2": {
+        "reason": "Square of the listed bound L",
+        "row": 0
+      },
+      "70:O": {
+        "reason": "The order symbol, used with its usual meaning as A tends to zero or to infinity",
+        "row": 0
+      },
+      "70:X^2": {
+        "reason": "Square of a listed cosine",
+        "row": 0
+      },
+      "70:Y^2": {
+        "reason": "Square of a listed cosine",
+        "row": 0
+      },
+      "70:\\Delta^2": {
+        "reason": "Square of the listed remainder Delta",
+        "row": 0
+      },
+      "70:\\mathbbC": {
+        "reason": "The complex numbers, used with their usual meaning",
+        "row": 0
+      },
+      "70:\\mathbbR": {
+        "reason": "The real line, inside the definition of the listed torus",
+        "row": 0
+      },
+      "70:\\mathbbZ": {
+        "reason": "The integers, inside the definition of the listed torus",
+        "row": 0
+      },
+      "70:\\sigma^2": {
+        "reason": "A power of the listed substitution variable sigma",
+        "row": 0
+      },
+      "70:\\sigma^4": {
+        "reason": "A power of the listed substitution variable sigma",
+        "row": 0
+      },
+      "70:\\tau^2": {
+        "reason": "A power of the listed substitution variable tau",
+        "row": 0
+      },
+      "70:\\tau^3": {
+        "reason": "A power of the listed substitution variable tau",
+        "row": 0
+      },
+      "70:b^2": {
+        "reason": "Square of the listed shear entry b",
+        "row": 0
+      },
+      "70:c^2": {
+        "reason": "Square of the listed number c",
+        "row": 0
+      },
+      "70:d^2": {
+        "reason": "Square of the listed coefficient d",
+        "row": 0
+      },
+      "70:e": {
+        "reason": "Base of the natural logarithm",
+        "row": 0
+      },
+      "70:e^{iU}": {
+        "reason": "Exponential of the listed uniform angle, the listed omega",
+        "row": 0
+      },
+      "70:h^2": {
+        "reason": "A power of the listed h",
+        "row": 0
+      },
+      "70:h^3": {
+        "reason": "A power of the listed h",
+        "row": 0
+      },
+      "70:h^4": {
+        "reason": "A power of the listed h",
+        "row": 0
+      },
+      "70:k": {
+        "reason": "Summation index of one series",
+        "row": 0
+      },
+      "70:m^2": {
+        "reason": "Square of the listed m",
+        "row": 0
+      },
+      "70:m^3": {
+        "reason": "A power of the listed m",
+        "row": 0
+      },
+      "70:n": {
+        "reason": "Number of periods in a product, the index of the listed M_n",
+        "row": 0
+      },
+      "70:p'": {
+        "reason": "The listed component p with the sign of the first shear reversed, defined where it is used",
+        "row": 0
+      },
+      "70:p^2": {
+        "reason": "Square of the listed first component p",
+        "row": 0
+      },
+      "70:q^2": {
+        "reason": "Square of the listed q",
+        "row": 0
+      },
+      "70:r^2": {
+        "reason": "Square of the listed r",
+        "row": 0
+      },
+      "70:t^2": {
+        "reason": "Square of the listed t",
+        "row": 0
+      },
+      "70:target-row-10@par:circle": {
+        "reason": "The symbols of the lemma and of its proof enter just after this anchor",
+        "row": 10
+      },
+      "70:target-row-12@par:vector": {
+        "reason": "The gain, the defect and the substitution variables enter in the two lemmas of this section",
+        "row": 12
+      },
+      "70:target-row-13@par:kappa": {
+        "reason": "kappa is defined at this anchor and c enters in the computation of the upper bound that follows",
+        "row": 13
+      },
+      "70:target-row-14@par:small": {
+        "reason": "The symbols of the small amplitude expansion enter in the proof that starts here",
+        "row": 14
+      },
+      "70:target-row-15@par:small": {
+        "reason": "The symbols of the small amplitude expansion enter in the proof that starts here",
+        "row": 15
+      },
+      "70:target-row-1@par:model": {
+        "reason": "The point xi enters in the two maps through its components just after this anchor",
+        "row": 1
+      },
+      "70:target-row-5@par:moment": {
+        "reason": "The second copy, the vector after n periods and its log stretching enter in the corollary and its proof",
+        "row": 5
+      },
+      "70:x^2": {
+        "reason": "Square of a listed component of v",
+        "row": 0
+      },
+      "70:y^2": {
+        "reason": "Square of a listed component of v",
+        "row": 0
+      }
+    },
+    "source": "82d3dfea4697d5cb4a8c0581cb0f1382f2ed72607905ae760f7a2491cbc0ec17"
+  },
+  "source": "82d3dfea4697d5cb4a8c0581cb0f1382f2ed72607905ae760f7a2491cbc0ec17",
+  "version": "1.0"
+}

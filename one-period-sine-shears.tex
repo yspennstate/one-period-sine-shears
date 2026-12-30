@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One period of random sine shears stretches every tangent vector on average},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{One period of random sine shears stretches\\every tangent vector on average}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Alternating horizontal and vertical sine shears of the torus with independent uniform phases form a standard random model of mixing. Fix a tangent vector and apply one period, a horizontal shear followed by a vertical one. We prove that the expected logarithm of the stretching of the vector is positive for every shear amplitude $A>0$, every point and every direction, with an explicit lower bound. For the least expected logarithmic stretching over all directions we show that it equals $\log(A/4)+O(1/A)$ as $A\to\infty$, and that it equals $5A^4/64-9A^6/256+O(A^8)$ as $A\to0$. The proof of positivity uses a weighted Euclidean norm between the two shears, chosen so that each shear can be averaged on its own. It follows that every fixed curve of positive length is stretched exponentially fast over successive periods, almost surely.
+\end{abstract}
+
+\section{Introduction}\label{s:intro}
+
+\leavevmode\hypertarget{def:model}{}\phantomsection\label{par:model}%
+Let $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$. Fix an amplitude $A>0$ and, for phases $\theta,\theta'$, let
+\[
+S_\theta(\xi_1,\xi_2)=(\xi_1+A\sin(\xi_2+\theta),\,\xi_2),\qquad
+T_{\theta'}(\xi_1,\xi_2)=(\xi_1,\,\xi_2+A\sin(\xi_1+\theta')).
+\]
+One period of the model is the composition $f=T_{\theta'}\circ S_\theta$, in which $S_\theta$ acts first, with $\theta,\theta'$ independent and uniform. This is the alternating sine shear flow of Pierrehumbert with random phases. It is known that it mixes exponentially fast and has a positive top Lyapunov exponent \cite[Theorem~1.1 and Proposition~5.8]{BCZG}, and that it expands tangent vectors on average after sufficiently many periods in a strong sense \cite[Proposition~4.9]{DD}. The question here is what a single period does to a single tangent vector.
+
+\leavevmode\hypertarget{def:matrix}{}\phantomsection\label{par:matrix}%
+Put $a=A\cos U$ and $b=A\cos V$, where $U,V$ are independent uniform angles. For every point $\xi\in\mathbb T^2$ the derivative $Df(\xi)$ has the law of
+\[
+M=\begin{pmatrix}1&0\\ b&1\end{pmatrix}\begin{pmatrix}1&a\\ 0&1\end{pmatrix}=\begin{pmatrix}1&a\\ b&1+ab\end{pmatrix},
+\]
+because $\xi_2+\theta$ is uniform, and, once $\theta$ is fixed, the first coordinate of $S_\theta\xi$ plus $\theta'$ is uniform as well. Write $\abs{\cdot}$ for the Euclidean norm and set
+\[
+s(A)=\min_{\abs v=1}\E\log\abs{Mv},\qquad H=A^2/4,\qquad m=1+H .
+\]
+The expectation is finite and continuous in $v$, so the minimum is attained. A single shear leaves one direction unchanged, so no positive lower bound can hold for half a period.
+
+\begin{theorem}\label{t:main}
+For every $A>0$ the following hold.
+\begin{enumerate}
+\item $\displaystyle s(A)\ge\frac{H^2}{128\,m^3}>0$.
+\item $\displaystyle \log\frac A4+\log\Bigl(1+\frac1{\sqrt{1+A^2}}\Bigr)\le s(A)\le\log\frac A4+\frac4A$.
+\end{enumerate}
+Moreover, as $A\to0$,
+\begin{equation}\label{eq:small}
+s(A)=\frac{5A^4}{64}-\frac{9A^6}{256}+O(A^8).
+\end{equation}
+\end{theorem}
+
+Part (2) gives $s(A)=\log(A/4)+O(1/A)$ for large amplitude. Part (1) is weaker than part (2) once $A$ is large, and it is the bound that covers small and moderate amplitudes; by \eqref{eq:small} it has the right power of $A$ at zero.
+
+\begin{corollary}\label{c:product}
+Let $M_1,M_2,\dots$ be independent copies of $M$, the derivatives of successive periods with fresh phases, and let $\abs v=1$. Then almost surely
+\[
+\liminf_{n\to\infty}\frac1n\log\abs{M_n\cdots M_1v}\ge s(A)>0 .
+\]
+\leavevmode\hypertarget{def:moment}{}\phantomsection\label{par:moment}%
+In particular the top Lyapunov exponent is at least $s(A)$. Furthermore, with $L=2\log(1+A)$ and $\beta=s(A)/(eL^2)$, for every $n\ge1$,
+\[
+\E\abs{M_n\cdots M_1v}^{-\beta}\le\Bigl(1-\frac{\beta s(A)}2\Bigr)^{n}.
+\]
+\end{corollary}
+
+In the last two statements $s(A)$ may be replaced by any positive lower bound for it, for instance the one in Theorem~\ref{t:main}(1).
+
+\leavevmode\hypertarget{def:curve}{}\phantomsection\label{par:curve}%
+The same bound governs the length of curves. Let $f_1,f_2,\dots$ be successive periods with independent uniform phases and put $\Phi_n=f_n\circ\dots\circ f_1$.
+
+\begin{corollary}\label{c:curve}
+\leavevmode\hypertarget{def:curvec}{}\phantomsection\label{par:curvec}%
+Let $\Gamma\colon[0,1]\to\mathbb T^2$ be a Lipschitz curve of positive length. Then $\E\operatorname{length}(\Phi_n\circ\Gamma)\ge e^{ns(A)}\operatorname{length}(\Gamma)$ for every $n\ge1$, and almost surely
+\[
+\liminf_{n\to\infty}\frac1n\log\operatorname{length}(\Phi_n\circ\Gamma)\ge s(A).
+\]
+\end{corollary}
+
+\paragraph{An example.} The horizontal vector $v=(1,0)$ is fixed by the first shear, and the second shear turns it into $(1,b)$. So
+\[
+\E\log\abs{Mv}=\frac12\E\log(1+A^2\cos^2V)=\log\frac{1+\sqrt{1+A^2}}2 .
+\]
+This is positive, and of order $A^2/4$ for small $A$. The minimum over all directions is much smaller there, of order $A^4$.
+
+\paragraph{The idea.} Neither shear, averaged over its phase, expands every vector: at small amplitude the vertical shear contracts on average a fixed vector that is closer to vertical than to horizontal. So the two averages cannot be bounded one after the other in the Euclidean length. We measure the intermediate vector $(p,y)$ by $(mp^2+y^2/m)^{1/2}$ instead, with $m=1+A^2/4$. Against this norm the second shear gains a definite amount for every vector, and the first shear costs nothing on average. Both statements reduce to polynomial inequalities, because the exponential of the average of $\log\abs{z+d\cos U}$ solves a quadratic equation.
+
+\paragraph{Related work.} The model goes back to Pierrehumbert. Exponential mixing with random phases and positivity of the top exponent were proved by Blumenthal, Coti Zelati and Gvalani \cite[Theorem~1.1 and Proposition~5.8]{BCZG}. DeWitt and Dolgopyat show that the model is coexpanding on average \cite[Proposition~4.9]{DD}, and Cooperman, Iyer and Son study enhanced dissipation for the same flow \cite{CIS}. These statements are qualitative in the amplitude. For large amplitude, Blumenthal and Zhang \cite{BZ} prove, for random alternating shear flows of this type, lower bounds for the top exponent of order $2\log A$; the dependence of the mixing rate on the amplitude is studied by Son \cite{Son}. Theorem~\ref{t:main}(2) concerns one period and the worst direction, where the leading term is $\log A$. Explicit bounds for exponents of random products of shear matrices with fixed entries were obtained by Sturman and Thiffeault \cite{ST}. We know of no earlier explicit bound for one period of the sine shear model that holds at every amplitude.
+
+\begin{figure}[t]
+\centering
+\input{fig.tex}
+\caption{The least expected logarithmic stretching over one period, on logarithmic scales. The thick line is $s(A)$, computed by quadrature of the closed form of Lemma~\ref{l:circle} and minimised numerically over directions. The other three curves are the upper bound of Theorem~\ref{t:main}(2), drawn for $A\ge1$, its lower bound, which is positive only for $A$ above about $3$, and the lower bound of Theorem~\ref{t:main}(1).}
+\label{f:bounds}
+\end{figure}
+
+Figure~\ref{f:bounds} shows the bounds against computed values. The paper is organised as follows.
+\begin{center}
+\begin{tabular}{ll}
+Section~\ref{s:average} & the average of one logarithm over a phase (Lemma~\ref{l:circle})\\
+Section~\ref{s:lower} & the weighted norm and Theorem~\ref{t:main}(1)\\
+Section~\ref{s:large} & large amplitude, Theorem~\ref{t:main}(2)\\
+Section~\ref{s:small} & the expansion~\eqref{eq:small} at small amplitude\\
+Section~\ref{s:product} & products of periods, Corollaries~\ref{c:product} and~\ref{c:curve}
+\end{tabular}
+\end{center}
+The symbols are collected in the \hyperref[app:notation]{table of notation} at the end of the paper.
+
+\section{The average over one phase}\label{s:average}
+
+Each shear will be averaged over its phase by means of one formula, proved in this section. It says that the exponential of the average, $r$, and the coefficient $d$ determine an ellipse on which $z$ lies.
+
+\leavevmode\hypertarget{def:circle}{}\phantomsection\label{par:circle}%
+\begin{lemma}\label{l:circle}
+Let $z\in\mathbb C$ and $d\in\mathbb R$, not both zero, and $r=\exp\E\log\abs{z+d\cos U}$. There is $\zeta\in\mathbb C$ with
+\[
+\abs\zeta=r\ge\frac{\abs d}2,\qquad z=\zeta+\frac{d^2}{4\zeta}.
+\]
+Consequently $r\le\abs z+\abs d/2$. If $z=u+iw$ with $w\ne0$ then, with $q=d^2/(4r^2)$, one has $q<1$ and
+\begin{equation}\label{eq:ellipse}
+r^2=\frac{u^2}{(1+q)^2}+\frac{w^2}{(1-q)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $d=0$ take $\zeta=z$. Let $d\ne0$ and $\omega=e^{iU}$. Then $z+d\cos U=(d/2\omega)(\omega^2+2z\omega/d+1)$. The two roots $\alpha,1/\alpha$ of the quadratic can be numbered so that $\abs\alpha\ge1$. The average of $\log\abs{\omega-\gamma}$ over the unit circle is $\log\max(1,\abs\gamma)$ for every $\gamma\in\mathbb C$, so $r=\abs{d\alpha}/2$. Put $\zeta=-d\alpha/2$. Then $\abs\zeta=r$ and $\zeta+d^2/(4\zeta)=-(d/2)(\alpha+1/\alpha)=z$. The bound $r\le\abs z+\abs d/2$ follows from $r\le\abs z+d^2/(4r)$ and $r\ge\abs d/2$. If $w\ne0$ then $\abs\alpha>1$, since a root on the circle would give $z=-d\cos U$ for some angle. Hence $q<1$. Writing $\zeta=re^{i\varphi}$ gives $z=r(1+q)\cos\varphi+ir(1-q)\sin\varphi$, and \eqref{eq:ellipse} follows.
+\end{proof}
+
+For real $z=x$ the lemma, or Jensen's formula, gives
+\begin{equation}\label{eq:real}
+\E\log\abs{x+d\cos U}\ge\log\frac{\max(\abs x,\abs d)}{2}.
+\end{equation}
+
+\section{A lower bound at every amplitude}\label{s:lower}
+
+\leavevmode\hypertarget{def:vector}{}\phantomsection\label{par:vector}%
+Let $v=(x,y)$. The first shear sends $v$ to $(p,y)$ with $p=x+ay$, and the second sends $(p,y)$ to $Mv=(p,y+bp)$. Between the two we measure vectors in the norm
+\[
+W(p,y)^2=mp^2+y^2/m .
+\]
+The second shear gains a definite amount over this norm, and the first shear loses nothing on average in passing to it. Write $\E_a$ and $\E_b$ for the averages over $U$ and over $V$.
+
+\begin{lemma}\label{l:second}
+Let $(p,y)\ne(0,0)$ and $\delta=H^2/(64m^2)$. Then
+\[
+\E_b\log\abs{(p,y+bp)}\ge\log W(p,y)+\frac{\delta}{2m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $r=\exp\E_b\log\abs{(p,y+bp)}$. If $p=0$ then $r=\abs y$ and $\log r-\log W=\frac12\log m\ge H/(2m)\ge\delta/(2m)$. Let $p\ne0$. Lemma~\ref{l:circle} applies with $z=y+ip$ and $d=Ap$, and $q=A^2p^2/(4r^2)=Hp^2/r^2$. So $p^2/r^2=q/H$, and \eqref{eq:ellipse} gives $y^2/r^2=(1+q)^2\bigl(1-q/(H(1-q)^2)\bigr)$. Since $W(p,y)^2=mp^2+y^2/m$,
+\begin{align*}
+m\Bigl(1-\frac{W(p,y)^2}{r^2}\Bigr)&=m-m^2\frac qH-(1+q)^2+\frac{q(1+q)^2}{H(1-q)^2}\\
+&=H(1-q)-4q-q^2+\frac{4q^2}{H(1-q)^2},
+\end{align*}
+where the second line uses $m=1+H$ and $(1+q)^2-(1-q)^2=4q$.
+The first and last terms add to at least $4q/\sqrt{1-q}$, and $(1-q)^{-1/2}\ge1+q/2$, so the right side is at least $q^2$. If $q\ge H/(8m)$, it is therefore at least $\delta$. If $q<H/(8m)$, then $q<1/8$, $4q\le H/2$ and $q^2\le H/64$, so $H(1-q)-4q-q^2\ge 23H/64\ge\delta$. In both cases $1-W^2/r^2\ge\delta/m$, and $-\log(1-t)\ge t$ for $0\le t<1$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{l:first}
+For $(x,y)\ne(0,0)$,
+\[
+\E_a\log W(x+ay,y)\ge\log\abs{(x,y)}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $y=0$ this is $m\ge1$. Let $y\ne0$ and $r=\exp\E_a\log W(x+ay,y)$. Apply Lemma~\ref{l:circle} with $z=\sqrt m\,x+iy/\sqrt m$ and $d=\sqrt m\,Ay$. Here $q=mHy^2/r^2$, so $y^2/r^2=q/(mH)$, and \eqref{eq:ellipse} reads $r^2=mx^2/(1+q)^2+y^2/(m(1-q)^2)$. Eliminating $x^2$ gives
+\[
+B:=m\Bigl(1-\frac{x^2+y^2}{r^2}\Bigr)=H-2q-q^2+\frac qH\Bigl(\frac{(1+q)^2}{m^2(1-q)^2}-1\Bigr),
+\]
+and we have to show $B\ge0$. Set $\sigma=2q/(H(1-q))>0$, so that $q=H\sigma/(2+H\sigma)$. Substitution gives the polynomial identity
+\begin{align*}
+m^2\sigma(2+H\sigma)\frac Bq={}&4(1-\sigma)^2+H\,(8-6\sigma-5\sigma^2+4\sigma^3)\\
+&+H^2(4+4\sigma-6\sigma^2+\sigma^4)+H^3(4\sigma-\sigma^2)+H^4\sigma^2 .
+\end{align*}
+With $\tau=\sigma-1$ the coefficient of $H$ is $1-4\tau+7\tau^2+4\tau^3$. For $-1\le\tau\le0$ it is positive because $7+4\tau\ge3$, and for $\tau\ge0$ it equals $(2\tau-1)^2+3\tau^2+4\tau^3$. The coefficient of $H^2$ equals $(\sigma^2-2)^2+2\sigma(2-\sigma)$, which settles $\sigma\le2$, and also $(\sigma^2-3)^2+4\sigma-5$, which settles $\sigma\ge2$. So every term is nonnegative for $\sigma\le4$. For $\sigma>4$ the last three terms equal $H^2$ times
+\[
+\sigma^4-6\sigma^2+4\sigma+4+4\sigma H+(H^2-H)\sigma^2\ge\sigma^4-\frac{25}4\sigma^2+4\sigma+4>0,
+\]
+since $H^2-H\ge-1/4$. The other terms are still nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}(1)]
+Let $\abs v=1$. Condition on $a$ and apply Lemma~\ref{l:second} with $p=x+ay$, then average over $a$ and apply Lemma~\ref{l:first}:
+\[
+\E\log\abs{Mv}\ge\E_a\log W(x+ay,y)+\frac{\delta}{2m}\ge\frac{\delta}{2m}=\frac{H^2}{128m^3}.\qedhere
+\]
+\end{proof}
+
+\section{Large amplitude}\label{s:large}
+
+\leavevmode\hypertarget{def:kappa}{}\phantomsection\label{par:kappa}%
+\begin{proof}[Proof of Theorem~\ref{t:main}(2)]
+Let $\kappa=\sqrt{1+A^2}$. For the lower bound let $\abs v=1$ and condition on $p=x+ay$, which vanishes only for finitely many $U$. Lemma~\ref{l:circle} with $z=y+ip$ and $d=Ap$, so that $r=\exp\E_b\log\abs{Mv}$, gives by \eqref{eq:ellipse} that $r(1-q)\ge\abs p$, that is $r-Hp^2/r\ge\abs p$. Hence $r\ge\abs p(1+\kappa)/2$. By \eqref{eq:real},
+\[
+\E_a\log\abs{x+Ay\cos U}\ge\log\frac{\max(\abs x,A\abs y)}2\ge\log\frac{A}{2\kappa},
+\]
+because $x^2+y^2=1$ forces $\max(\abs x,A\abs y)\ge A/\kappa$. Adding,
+\[
+\E\log\abs{Mv}\ge\log\frac{A(1+\kappa)}{4\kappa}.
+\]
+
+For the upper bound take $v=(A,1)/\kappa$, so that $p=(A/\kappa)(1+\cos U)$. By Lemma~\ref{l:circle},
+\[
+\E_b\log\abs{Mv}\le\log\bigl(y+p(1+A/2)\bigr)=\log\frac{A^2}{2\kappa}+\log\Bigl((1+\cos U)\bigl(1+\tfrac2A\bigr)+\frac2{A^2}\Bigr).
+\]
+Since $1+\cos U=2\cos^2(U/2)$ and $\log(1+2/A+\rho)\le 2/A+\log(1+\rho)$ for $\rho\ge0$, the last logarithm is at most
+\[
+\log(1+\cos U)+\frac2A+\log\Bigl(1+\frac1{A^2\cos^2(U/2)}\Bigr).
+\]
+Here $\E\log(1+\cos U)=-\log2$, and Jensen's formula gives $\E\log(1+c^2/\cos^2(U/2))=2\log\bigl(c+\sqrt{1+c^2}\bigr)\le 2c$ for $c\ge0$. With $c=1/A$ and $A/\kappa\le1$ this gives $\E\log\abs{Mv}\le\log(A/4)+4/A$.
+\end{proof}
+
+\section{Small amplitude}\label{s:small}
+
+\leavevmode\hypertarget{def:small}{}\phantomsection\label{par:small}%
+\begin{proof}[Proof of \eqref{eq:small}]
+Let $\abs v=1$, $t=x^2-y^2$, $h=A^2$, $X=\cos U$ and $Y=\cos V$. Put $\Omega(a,b)=p+i(y+bp)$ with $p=x+ay$, so that $\abs{Mv}=\abs{\Omega(a,b)}$. In the product $\Omega(a,b)\,\Omega(-a,-b)$ the imaginary part is $y(p+p')=2xy$, where $p'=x-ay$, and the real part is $pp'-(y+bp)(y-bp')=x^2-y^2+b^2-y^2(a+b)^2-a^2b^2y^2$. Hence
+\[
+\Omega(a,b)\,\Omega(-a,-b)=(x+iy)^2+\Delta,\qquad \Delta=hD_1+h^2D_2,
+\]
+where
+\[
+D_1=Y^2-\frac{1-t}{2}(X+Y)^2,\qquad D_2=-\frac{1-t}{2}X^2Y^2 .
+\]
+The number $(x+iy)^2$ has modulus one and real part $t$, and $\Delta$ is real. Since $(-X,-Y)$ has the law of $(X,Y)$,
+\[
+F(t,h):=\E\log\abs{Mv}=\frac14\E\log(1+2t\Delta+\Delta^2).
+\]
+Write $t=\cos\psi$. For $\abs\Delta<1$ one has $\log(1+2t\Delta+\Delta^2)=2\sum_{k\ge1}(-1)^{k+1}T_k(t)\Delta^k/k$, where $T_k(t)=\cos k\psi$ are the Chebyshev polynomials. As $\abs\Delta$ is of order $h$ uniformly in $t,U,V$, the terms with $k\ge4$ are $O(h^4)$. From the moments $\E X^2=1/2$, $\E X^4=3/8$, $\E X^6=5/16$ one finds $\E D_1=t/2$, $\E D_2=-(1-t)/8$,
+\[
+\E D_1^2=\frac{5-8t+9t^2}{16},\quad \E D_1D_2=-\frac{3t(1-t)}{32},\quad \E D_1^3=\frac{t(21-36t+25t^2)}{32}.
+\]
+Collecting powers of $h$ gives, uniformly for $t\in[-1,1]$,
+\[
+F(t,h)=\frac{ht^2}4+\frac{h^2}{64}\bigl(5-12t+3t^2+16t^3-18t^4\bigr)+h^3J(t)+O(h^4),
+\]
+where $J$ is a polynomial with $J(0)=0$. Now $s(A)$ is the minimum of $F(\cdot,h)$ over $[-1,1]$, and $F(0,h)=5h^2/64+O(h^4)$. At a minimizer the last display gives $ht^2/4\le C h^2\abs t+Ch^4$ for a constant $C$, so $\abs t=O(h)$. For such $t$,
+\[
+F(t,h)=\frac{5h^2}{64}+\frac h4\Bigl(t-\frac{3h}8\Bigr)^2-\frac{9h^3}{256}+O(h^4),
+\]
+and \eqref{eq:small} follows.
+\end{proof}
+
+\section{Products of periods}\label{s:product}
+
+\begin{proof}[Proof of Corollary~\ref{c:product}]
+Let $v_{n}=M_n\cdots M_1v$ and $X_n=\log(\abs{v_n}/\abs{v_{n-1}})$. Since $M_n$ is independent of $M_1,\dots,M_{n-1}$, the conditional expectation of $X_n$ given these matrices is at least $s(A)$. Each shear and its inverse have norm at most $1+A$, so $\abs{X_n}\le L$. The strong law for martingale differences with bounded increments gives the almost sure bound, and the bound for the exponent follows.
+
+\leavevmode\hypertarget{def:dummy}{}\phantomsection\label{par:dummy}%
+For the moments, apply $e^{-\lambda}\le1-\lambda+\lambda^2e^{\abs\lambda}/2$ with $\lambda=\beta X_n$. As $s(A)\le L$, one has $\beta L\le1/e$, so conditionally
+\[
+\E e^{-\beta X_n}\le1-\beta s(A)+\frac{e\beta^2L^2}{2}=1-\frac{\beta s(A)}2 .
+\]
+Multiplying these bounds over $n$ gives the statement. The same argument applies with $s(A)$ replaced by a smaller positive number in $\beta$ and in the bound.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:curve}]
+\leavevmode\hypertarget{def:curvep}{}\phantomsection\label{par:curvep}%
+Let $t$ be a parameter at which $\Gamma'(t)$ exists and is not zero, and put $\eta_n(t)=(\Phi_n\circ\Gamma)'(t)$. Given the first $n-1$ periods, the point $\Phi_{n-1}(\Gamma(t))$ is fixed, and the derivative of $f_n$ there has the law of $M$. So the vectors $\eta_n(t)$, $n\ge1$, have the joint law of $M_n\cdots M_1\Gamma'(t)$. Since each conditional expectation of $X_n$ in the proof of Corollary~\ref{c:product} is at least $s(A)$, we get $\E\log\abs{\eta_n(t)}\ge\log\abs{\Gamma'(t)}+ns(A)$, and Jensen's inequality gives $\E\abs{\eta_n(t)}\ge e^{ns(A)}\abs{\Gamma'(t)}$. Integrating over $t$ gives the first bound.
+
+For the second, Corollary~\ref{c:product} and Fubini's theorem show that almost surely, for almost every $t$ with $\Gamma'(t)\ne0$,
+\[
+\liminf_{n\to\infty}\frac1n\log\abs{\eta_n(t)}\ge s(A).
+\]
+\leavevmode\hypertarget{def:curveq}{}\phantomsection\label{par:curveq}%
+Fix such a choice of phases and a number $\varepsilon\in(0,s(A))$, and let $B_N$ be the set of $t$ with $\Gamma'(t)\ne0$ and $\abs{\eta_n(t)}\ge e^{n(s(A)-\varepsilon)}\abs{\Gamma'(t)}$ for all $n\ge N$. The sets $B_N$ increase with $N$ and their union has full measure in the set where $\Gamma'\ne0$, so $\int_{B_N}\abs{\Gamma'(t)}\,dt>0$ for some $N$. For $n\ge N$ the length of $\Phi_n\circ\Gamma$ is at least $e^{n(s(A)-\varepsilon)}\int_{B_N}\abs{\Gamma'(t)}\,dt$.
+\end{proof}
+
+\section*{Open problems}\label{s:open}
+
+\begin{enumerate}
+\item What is the best explicit lower bound at moderate amplitude? At small amplitude the bound of Theorem~\ref{t:main}(1) is about $A^4/2048$, while the truth is $5A^4/64$. The loss has two sources. Lemma~\ref{l:second} bounds the gain of the second shear from below by the smaller of two estimates, and the norm $W$ is only one choice for which Lemma~\ref{l:first} holds. We have not found how to optimise the two together.
+\item Is $s(A)$ increasing in $A$? The proofs compare $\E\log\abs{Mv}$ with explicit quantities and give no information on its derivative in $A$.
+\item What is the next term of $s(A)-\log(A/4)$ as $A\to\infty$, and which directions attain the minimum? The lower bound discards the component $y$ in the second shear, which matters exactly at the order $1/A$.
+\item Do similar bounds hold for other shear profiles, for instance two harmonics? Lemma~\ref{l:circle} uses that a cosine leads to a quadratic polynomial in $e^{iU}$; a second harmonic leads to a quartic, and no formula like \eqref{eq:ellipse} is available.
+\item Is there an analogue for three alternating shears on the three dimensional torus, with an explicit bound after one period? The argument would need a norm for each intermediate stage, and we do not know which norms make each single average nonnegative.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source files and the compiled paper are at \url{https://github.com/yspennstate/one-period-sine-shears}, with the script \texttt{figure.py} that computes Figure~\ref{f:bounds}. The Math Brain research memory used in the work is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. An OpenAI Codex agent (GPT-6.3), auditing an earlier argument with a much longer time horizon, proposed the one period bound of Theorem~\ref{t:main}(1) with the weighted norm proof followed here, and Codex agents wrote that proof out and computed the small amplitude expansion. A Claude Sonnet 5.6 (Anthropic) agent checked the proof and computed the minimum by quadrature. A second Claude Sonnet 5.6 agent proved the large amplitude bounds and Corollaries~\ref{c:product} and~\ref{c:curve}, generated Figure~\ref{f:bounds} and wrote the paper with its open problems. A third Claude Sonnet 5.6 agent, separate from the writer, checked the final text. Codex agents also checked the two algebraic substitutions and the series coefficients by exact computer algebra in SymPy. The numerical computations used Python with NumPy. The proofs are written out by hand and do not rely on either.
+
+The model goes back to Pierrehumbert. Exponential mixing and positivity of the top exponent are due to Blumenthal, Coti Zelati and Gvalani~\cite{BCZG}, coexpansion on average to DeWitt and Dolgopyat~\cite{DD}, and the large amplitude analysis of the exponent to Blumenthal and Zhang~\cite{BZ}. The average of the logarithm in Lemma~\ref{l:circle} is an application of Jensen's formula. The one period bounds of Theorem~\ref{t:main} are, to our knowledge, new. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{9}
+\bibitem{BCZG} A.~Blumenthal, M.~Coti Zelati and R.~S.~Gvalani, Exponential mixing for random dynamical systems and an example of Pierrehumbert, \emph{Ann. Probab.} 51 (2023), 1559--1601. \href{https://arxiv.org/abs/2204.13651}{arXiv:2204.13651}.
+\bibitem{BZ} A.~Blumenthal and W.~Zhang, Mixing and Lyapunov exponents for alternating shear flows, 2026. \href{https://arxiv.org/abs/2612.40362}{arXiv:2612.40362}.
+\bibitem{CIS} W.~Cooperman, G.~Iyer and S.~Son, A Harris theorem for enhanced dissipation, and an example of Pierrehumbert, 2024. \href{https://arxiv.org/abs/2403.19858}{arXiv:2403.19858}.
+\bibitem{DD} J.~DeWitt and D.~Dolgopyat, Conservative coexpanding on average diffeomorphisms, 2025. \href{https://arxiv.org/abs/2503.06855}{arXiv:2503.06855}.
+\bibitem{Son} S.~Son, Quantitative dependence of the Pierrehumbert flow's mixing rate on the amplitude, 2025. \href{https://arxiv.org/abs/2510.27686}{arXiv:2510.27686}.
+\bibitem{ST} R.~Sturman and J.-L.~Thiffeault, Lyapunov exponents for the random product of two shears, \emph{J. Nonlinear Sci.} 29 (2019), 593--620. \href{https://arxiv.org/abs/1706.03398}{arXiv:1706.03398}.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$\mathbb T^2$, $A$, $\xi=(\xi_1,\xi_2)$, $\pi$ & torus; shear amplitude; point of the torus; the circle constant & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\
+$S_\theta$, $T_{\theta'}$, $\theta$, $\theta'$, $f$ & horizontal and vertical shear; their phases; one period & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\
+$U$, $V$, $a$, $b$, $M$ & uniform angles; the two shear entries; derivative of one period & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:matrix]{p.~\pageref*{par:matrix}}\\
+$\abs{\cdot}$, $v$, $s(A)$, $H$, $m$, $\E$ & Euclidean norm; unit tangent vector; least mean log stretching; $A^2/4$; $1+H$; expectation & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:matrix]{p.~\pageref*{par:matrix}}\\
+$M_n$, $M_1$, $M_2$, $v_n$, $X_n$, $L$, $\beta$ & independent periods, the first two of them; the vector after $n$ periods and the logarithm of its $n$th stretching factor; bound for one log stretching; moment exponent & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:moment]{p.~\pageref*{par:moment}}\\
+$f_1$, $f_2$, $f_n$, $\Phi_n$ & successive periods and their composition & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:curve]{p.~\pageref*{par:curve}}\\
+$\Gamma$, $\operatorname{length}$, $e^{ns(A)}$ & a Lipschitz curve; the length of a parametrised curve; the guaranteed growth after $n$ periods & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:curvec]{p.~\pageref*{par:curvec}}\\
+$t$, $\Gamma'$, $\eta_n(t)$ & curve parameter; tangent of the curve; tangent of its image after $n$ periods & \hyperref[s:product]{\S\ref*{s:product}} & \hyperref[par:curvep]{p.~\pageref*{par:curvep}}\\
+$\varepsilon$, $N$, $B_N$, $e^{n(s(A)-\varepsilon)}$ & loss in the exponent; a starting time; parameters where the growth holds from that time on; the reduced growth & \hyperref[s:product]{\S\ref*{s:product}} & \hyperref[par:curveq]{p.~\pageref*{par:curveq}}\\
+$z$, $d$, $r$, $\zeta$, $q$, $u$, $w$, $\omega$, $\alpha$, $\gamma$, $\varphi$, $i$ & complex number and real coefficient in one average; exponential of the average; its root; $d^2/(4r^2)$; real and imaginary parts of $z$; $e^{iU}$; a root of the quadratic; any complex number; argument of $\zeta$; imaginary unit & \hyperref[s:average]{\S\ref*{s:average}} & \hyperref[par:circle]{p.~\pageref*{par:circle}}\\
+$x$, $y$, $p$, $W$, $\E_a$, $\E_b$ & components of $v$; first component after one shear; weighted norm; averages over $U$ and $V$ & \hyperref[s:lower]{\S\ref*{s:lower}} & \hyperref[par:vector]{p.~\pageref*{par:vector}}\\
+$\delta$, $B$, $\sigma$, $\tau$ & gain of the second shear; defect of the first; substitution variables & \hyperref[s:lower]{\S\ref*{s:lower}} & \hyperref[par:vector]{p.~\pageref*{par:vector}}\\
+$\kappa$, $c$, $\rho$ & $\sqrt{1+A^2}$; a nonnegative number in Jensen's formula; a nonnegative number in a logarithm inequality & \hyperref[s:large]{\S\ref*{s:large}} & \hyperref[par:kappa]{p.~\pageref*{par:kappa}}\\
+$t$, $h$, $X$, $Y$, $\Omega$, $\Delta$, $D_1$, $D_2$ & $x^2-y^2$; $A^2$; the two cosines; complex image; real remainder and its two coefficients & \hyperref[s:small]{\S\ref*{s:small}} & \hyperref[par:small]{p.~\pageref*{par:small}}\\
+$F$, $T_k$, $\psi$, $J$, $C$ & mean log stretching as a function of $t,h$; Chebyshev polynomials; their angle; cubic coefficient; a constant & \hyperref[s:small]{\S\ref*{s:small}} & \hyperref[par:small]{p.~\pageref*{par:small}}\\
+$\lambda$ & a real number in an exponential inequality & \hyperref[s:product]{\S\ref*{s:product}} & \hyperref[par:dummy]{p.~\pageref*{par:dummy}}\\
+\end{longtable}\clearpage\endgroup
+\end{document}
